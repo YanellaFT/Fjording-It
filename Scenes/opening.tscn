@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://cu5r3b6e6nqhf"]
+
+[ext_resource type="Script" uid="uid://mmpei2xe5xmb" path="res://Scripts/start_btn.gd" id="1_7ynk8"]
+
+[node name="opening" type="Control" unique_id=69412714]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="." unique_id=1010933746]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="start btn" type="Button" parent="." unique_id=1177452393]
+layout_mode = 0
+offset_left = 508.0
+offset_top = 312.0
+offset_right = 703.0
+offset_bottom = 430.0
+text = "Start!"
+script = ExtResource("1_7ynk8")
+
+[connection signal="pressed" from="start btn" to="start btn" method="_on_start_pressed"]
