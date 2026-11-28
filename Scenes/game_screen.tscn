@@ -3,27 +3,69 @@
 [ext_resource type="Script" uid="uid://cfuij64n0vls7" path="res://Scripts/game_screen.gd" id="1_a68iv"]
 [ext_resource type="Script" uid="uid://d0c6yx3ygmbs0" path="res://Scripts/boat.gd" id="2_kuxdk"]
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6amyu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1ujqu"]
+size = Vector2(131, 58)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5rw4b"]
+size = Vector2(213, 69.5)
+
 [node name="game screen" type="Node2D" unique_id=2076150417]
 script = ExtResource("1_a68iv")
 
 [node name="boat" type="CharacterBody2D" parent="." unique_id=708434276]
-position = Vector2(633, 525)
+position = Vector2(577, 318)
 script = ExtResource("2_kuxdk")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="boat" unique_id=209320907]
 visible = false
+shape = SubResource("CapsuleShape2D_6amyu")
 
 [node name="Camera2D" type="Camera2D" parent="boat" unique_id=1857849027]
+position = Vector2(0, 5)
 
 [node name="Polygon2D" type="Polygon2D" parent="boat" unique_id=1586300648]
 visible = false
 
-[node name="UI" type="Node" parent="." unique_id=971357031]
-
-[node name="score label" type="Label" parent="UI" unique_id=487415117]
+[node name="ColorRect" type="ColorRect" parent="boat" unique_id=1591990494]
 offset_right = 40.0
-offset_bottom = 23.0
+offset_bottom = 40.0
+
+[node name="Dock A" type="Area2D" parent="." unique_id=839499158]
+
+[node name="ColorRect" type="ColorRect" parent="Dock A" unique_id=861914860]
+offset_left = 33.0
+offset_top = 556.0
+offset_right = 163.0
+offset_bottom = 613.0
+color = Color(0.43757066, 0.2561322, 0.09050653, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Dock A" unique_id=1900646773]
+position = Vector2(97.5, 584)
+shape = SubResource("RectangleShape2D_1ujqu")
+
+[node name="Dock B" type="Area2D" parent="." unique_id=119154635]
+
+[node name="ColorRect" type="ColorRect" parent="Dock B" unique_id=664543957]
+offset_left = 907.0
+offset_top = 21.0
+offset_right = 1120.0
+offset_bottom = 90.0
+color = Color(0.4392157, 0.25490198, 0.09019608, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Dock B" unique_id=1917511835]
+position = Vector2(1013.5, 55.25)
+shape = SubResource("RectangleShape2D_5rw4b")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=785683308]
 
 [node name="timer label" type="Label" parent="UI" unique_id=1285757588]
 offset_right = 40.0
 offset_bottom = 23.0
+
+[node name="score label" type="Label" parent="UI" unique_id=487415117]
+offset_left = 462.0
+offset_top = 22.0
+offset_right = 884.0
+offset_bottom = 195.0
